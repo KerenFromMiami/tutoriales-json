@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Arrays de Objetos</title>
+    <style>
+        /* Estilo exacto: borde, radio y relleno */
+        #mostrar {
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mostrar"></div>
+
+    <script>
+        // Clase Alumno con las tres propiedades del video
+        class Alumno {
+            constructor(nombre, apellidos, curso) {
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.curso = curso;
+            }
+        }
+
+        // El array "instituto" con los objetos iniciales
+        let instituto = [
+            new Alumno("Juan", "García", "1ESO"),
+            new Alumno("María", "Pérez", "2ESO"),
+            new Alumno("Carlos", "López", "3ESO")
+        ];
+
+        // Añade el cuarto alumno usando push como muestra al final
+        instituto.push(new Alumno("Ana", "Sánchez", "4ESO"));
+
+        // Bucle for exacto recorriendo la longitud del array instituto
+        for (let i = 0; i < instituto.length; i++) {
+            
+            // Sintaxis idéntica de concatenación que usa en el video
+            document.getElementById("mostrar").innerHTML = 
+                document.getElementById("mostrar").innerHTML + 
+                instituto[i].nombre + " " + instituto[i].apellidos + " " + instituto[i].curso + "<br>";
+        }
+    </script>
+
+</body>
+</html>

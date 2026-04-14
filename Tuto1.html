@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Introducción a Objetos en JS</title>
+</head>
+<body>
+
+    <script>
+        // Definición de la Clase (El molde para los alumnos)
+        class Alumno {
+            constructor(nom, ape, edad, calle, num, pop) {
+                this.nombre = nom;
+                this.apellidos = ape;
+                this.edad = edad;
+                // Objeto dentro de otro objeto (Sub-objeto domicilio)
+                this.domicilio = {
+                    calle: calle,
+                    numero: num,
+                    poblacion: pop
+                };
+            }
+
+            // Método para saludar [13:30]
+            saludar() {
+                alert("Hola me llamo " + this.nombre + " " + this.apellidos);
+                
+                // Verificamos si existe la población para evitar el error 'undefined' [17:42]
+                if (this.domicilio.poblacion) {
+                    alert("Mi pueblo es " + this.domicilio.poblacion);
+                }
+            }
+        }
+
+        // Instanciación de objetos (Crear alumnos específicos) [11:11]
+        let pepe = new Alumno("Pepe", "López", 23, "Norte", 3, "Alcázar");
+        let maria = new Alumno("María", "González", 22);
+
+        // Ejecución de los métodos
+        pepe.saludar();
+        maria.saludar();
+
+        // Ejemplo de uso de la consola (mencionado en el video) [04:41]
+        console.log("Datos de Pepe:", pepe);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Dinámica con Botón</title>
+</head>
+<body>
+    
+    <h1>Lista Jugadores R. Madrid</h1>
+
+    <button onclick="cargarJugadores()">Cargar Lista</button>
+
+    <ol id="lista-jugadores"></ol>
+
+    <script>
+        // El array de jugadores
+        let jugadores = ["Mbappé", "Butragueño", "Raul", "Zidane", "Ronaldo"];
+
+        function cargarJugadores() {
+            // Referencia al contenedor de la lista
+            let lista = document.getElementById("lista-jugadores");
+
+            // Limpiamos la lista antes de cargar (para que no se repitan)
+            lista.innerHTML = "";
+
+            // Bucle para recorrer el array
+            for (let i = 0; i < jugadores.length; i++) {
+                
+                // 1. Creamos el elemento li
+                let nuevoLi = document.createElement("li");
+                
+                // 2. Le metemos el texto del jugador
+                nuevoLi.innerHTML = jugadores[i];
+                
+                // 3. Lo añadimos a la lista ordenada
+                lista.appendChild(nuevoLi);
+            }
+        }
+    </script>
+</body>
+</html>
